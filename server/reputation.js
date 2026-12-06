@@ -21,7 +21,9 @@ export function analyzeRatings(
   const negative = reviews.filter((r) => r.rating <= 2);
   const retained = reviews.filter((r) => r.rating > 2);
   const mean = (rows) =>
-    rows.length ? rows.reduce((sum, r) => sum + r.rating, 0) / rows.length : null;
+    rows.length
+      ? rows.reduce((sum, r) => sum + r.rating, 0) / rows.length
+      : null;
   return {
     coverage: complete ? "complete" : "sample",
     total,
@@ -51,7 +53,9 @@ export function revenueSimulation({
   )
     throw new RangeError("Invalid simulation inputs");
   const monthly =
-    ((views * deterredPercent) / 100) * (conversionPercent / 100) * customerValue;
+    ((views * deterredPercent) / 100) *
+    (conversionPercent / 100) *
+    customerValue;
   if (!Number.isFinite(monthly * 12))
     throw new RangeError("Simulation overflow");
   return { monthly, annual: monthly * 12, label: "Simulation indicative" };
