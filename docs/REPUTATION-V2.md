@@ -16,3 +16,12 @@ Base: codex/review-cockpit, six commits devant main. Préserver identité et fac
 Le cockpit autonome utilise SQLite et Resend; production exige PostgreSQL Coolify et SMTP, identité V1 et accès Google autorisé. Ne pas déployer le stockage autonome tel quel. Aucun achat, secret exposé, changement Stripe ou envoi externe. La branche main ne contient que la documentation historique; branche de travail basée sur le cockpit. La première branche feat/reputation-analysis-v2 créée depuis main est laissée intacte et ne doit pas servir de base.
 
 — Taktak
+
+
+## Benchmark concurrent public vérifié — Repvive (6 décembre 2026)
+
+Le domaine reprenew.com fourni par Matt n'a pas pu être chargé ni retrouvé dans les résultats publics de cette passe; ne pas attribuer les affirmations sur RepRenew à une autre entreprise. À titre de benchmark direct vérifiable dans la catégorie suppression d'avis, le site officiel Repvive (repvive.co) annonce: audit gratuit, équipe juridique, demandes personnalisées par avis, paiement uniquement si le contenu est retiré, aucun frais si le retrait échoue, et couverture revendiquée de Google, Yelp, Glassdoor et 20+ plateformes. Il indique ne pas demander l'accès au profil Google Business Profile ni aux identifiants Google. Ces éléments sont des déclarations commerciales de l'entreprise, non une validation indépendante de ses performances.
+
+À intégrer dans TAKATAKREVIEW sans surpromesse: (1) fiche d'admissibilité gratuite par avis avec motifs acceptés/refusés et preuves manquantes; (2) dossier horodaté par URL avec texte source, politique exacte, preuves, versions des recours et décision; (3) devis par avis avant toute action payante; (4) facturation uniquement après confirmation vérifiable du retrait, avec clé d'idempotence; (5) surveillance de réapparition et alerte; (6) répertoire d'adaptateurs où seules les plateformes réellement autorisées/connectées sont affichées comme couvertes. La couverture 50+ reste un objectif, jamais une fonction annoncée avant implémentation et accès vérifiés.
+
+Source consultée: https://repvive.co/ — page officielle; https://repvive.co/is-repvive-legit — explication de leur processus. — Taktak
