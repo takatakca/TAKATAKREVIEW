@@ -17,7 +17,6 @@ Le cockpit autonome utilise SQLite et Resend; production exige PostgreSQL Coolif
 
 — Taktak
 
-
 ## Benchmark concurrent public vérifié — Repvive (6 décembre 2026)
 
 Le domaine reprenew.com fourni par Matt n'a pas pu être chargé ni retrouvé dans les résultats publics de cette passe; ne pas attribuer les affirmations sur RepRenew à une autre entreprise. À titre de benchmark direct vérifiable dans la catégorie suppression d'avis, le site officiel Repvive (repvive.co) annonce: audit gratuit, équipe juridique, demandes personnalisées par avis, paiement uniquement si le contenu est retiré, aucun frais si le retrait échoue, et couverture revendiquée de Google, Yelp, Glassdoor et 20+ plateformes. Il indique ne pas demander l'accès au profil Google Business Profile ni aux identifiants Google. Ces éléments sont des déclarations commerciales de l'entreprise, non une validation indépendante de ses performances.
