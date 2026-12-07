@@ -20,7 +20,6 @@ jobs:
       - run: npm ci
       - name: Dependency audit (JSON)
         run: npm audit --json --audit-level=high
-        continue-on-error: true
       - run: npm run format:check
       - run: npm test
       - run: npm run build
