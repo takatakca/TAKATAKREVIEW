@@ -16,6 +16,7 @@ import {
 
 function Analytics({ data, locationId }) {
   const [period, setPeriod] = useState("all");
+  const [ratingSource, setRatingSource] = useState("all");
   const now = Date.now();
   const reviews = data.reviews.filter(
     (r) =>
@@ -26,6 +27,25 @@ function Analytics({ data, locationId }) {
   const n = reviews.length,
     average = n ? reviews.reduce((s, r) => s + r.rating, 0) / n : null,
     answered = reviews.filter((r) => r.reply).length;
+  const monthlyRatings = new Map();
+  for (const review of reviews) {
+    if (ratingSource !== "all" && review.provider !== ratingSource) continue;
+    const publishedAt = new Date(review.publishedAt);
+    if (!review.publishedAt || !Number.isFinite(publishedAt.getTime()))
+      continue;
+    const month = publishedAt.toISOString().slice(0, 7);
+    const summary = monthlyRatings.get(month) || { count: 0, total: 0 };
+    summary.count += 1;
+    summary.total += review.rating;
+    monthlyRatings.set(month, summary);
+  }
+  const months = [...monthlyRatings.keys()].sort().reverse();
+  const monthLabel = new Intl.DateTimeFormat("en-CA", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
   return (
     <>
       <PageHead
@@ -113,6 +133,56 @@ function Analytics({ data, locationId }) {
           </div>
         </section>
       </div>
+      <section className="panel">
+        <div className="panel-head">
+          <div>
+            <h2>Rating over time</h2>
+            <p>Compare monthly ratings and review counts by source.</p>
+          </div>
+          <select
+            className="standalone-select"
+            aria-label="Rating history source"
+            value={ratingSource}
+            onChange={(event) => setRatingSource(event.target.value)}
+          >
+            <option value="all">All sources</option>
+            {data.integrations.map((provider) => (
+              <option key={provider.id} value={provider.id}>
+                {provider.name || provider.id}
+              </option>
+            ))}
+          </select>
+        </div>
+        {months.length ? (
+          <div className="table-scroll">
+            <table aria-label="Monthly rating history">
+              <thead>
+                <tr>
+                  <th scope="col">Month (UTC)</th>
+                  <th scope="col">Average rating</th>
+                  <th scope="col">Reviews</th>
+                </tr>
+              </thead>
+              <tbody>
+                {months.map((month) => {
+                  const { count, total } = monthlyRatings.get(month);
+                  return (
+                    <tr key={month}>
+                      <th scope="row">
+                        {monthLabel.format(new Date(month + "-01T00:00:00Z"))}
+                      </th>
+                      <td>{(total / count).toFixed(1)} / 5</td>
+                      <td>{count}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p>No dated reviews for the selected source and period.</p>
+        )}
+      </section>
       <section className="panel">
         <div className="panel-head">
           <div>
